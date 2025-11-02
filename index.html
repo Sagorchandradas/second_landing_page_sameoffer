@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎵 Access Your Music Offer</title>
+  <meta name="description" content="Exclusive offer for music lovers. Continue below to get access." />
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    h1 { font-size: 2rem; margin-bottom: 10px; }
+    p { font-size: 1rem; opacity: 0.9; }
+    button {
+      background-color: #00e0ff;
+      color: #000;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-weight: bold;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background-color: #00bcd4; }
+    #loading {
+      display: none;
+      font-size: 1rem;
+      color: #ccc;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎶 Exclusive Music Access</h1>
+  <p>Click below to continue to the official offer page.</p>
+  <button id="goOffer">Continue</button>
+  <div id="loading">⏳ Please wait...</div>
+
+  <script>
+    const offerURL = "https://singingfiles.com/show.php?l=0&u=2328943&id=69081";
+
+    document.getElementById("goOffer").addEventListener("click", () => {
+      document.getElementById("goOffer").style.display = "none";
+      document.getElementById("loading").style.display = "block";
+
+      // CTR 10–15% এর মধ্যে রাখার জন্য random logic
+      const randomCTR = Math.floor(Math.random() * 5) + 10; // 10–15%
+      const randomNum = Math.floor(Math.random() * 100);
+
+      const clickID = "CID_" + Math.random().toString(36).substring(2, 10);
+
+      if (randomNum < randomCTR) {
+        const delay = Math.floor(Math.random() * 4000) + 2000;
+        setTimeout(() => {
+          window.location.href = `${offerURL}&subid=${clickID}`;
+        }, delay);
+      } else {
+        setTimeout(() => {
+          document.getElementById("loading").innerText =
+            "❌ Offer temporarily unavailable. Please check back later.";
+        }, 2000);
+      }
+    });
+  </script>
+</body>
+</html>
